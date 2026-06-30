@@ -1,0 +1,447 @@
+/* =========================================================
+   DESIGN TOKENS
+   Edit colors here to re-skin for a different business if needed.
+   ========================================================= */
+:root {
+  --espresso: #1c1714;
+  --espresso-deep: #120e0c;
+  --parchment: #f4efe6;
+  --parchment-dim: #b9b0a2;
+  --brass: #c9a55c;
+  --brass-bright: #e3c179;
+  --brass-dim: #8c7440;
+  --ember: #b6492f;
+  --sage: #3f4a3f;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-card: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-card: 0 24px 48px -16px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+/* =========================================================
+   RESET + BASE
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--espresso);
+  background-image: radial-gradient(ellipse at top, rgba(201, 165, 92, 0.06), transparent 60%);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+a, button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================
+   SHARED VIEW LAYOUT
+   ========================================================= */
+.view {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass-dim);
+  margin: 0 0 14px;
+}
+
+/* =========================================================
+   THE CARD  —  signature element
+   ========================================================= */
+.card {
+  width: 100%;
+  border-radius: var(--radius-card);
+  padding: 28px 26px 24px;
+  background:
+    radial-gradient(circle at 85% -10%, var(--tier-glow, rgba(201, 165, 92, 0.18)), transparent 55%),
+    linear-gradient(160deg, #241c17 0%, var(--espresso-deep) 70%);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(244, 239, 230, 0.06);
+  transition: box-shadow 0.4s ease;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.card-id {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--parchment-dim);
+}
+
+.tier-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  border: 1px solid var(--brass-dim);
+  border-radius: 999px;
+  padding: 5px 12px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 30px;
+  text-align: left;
+  letter-spacing: -0.01em;
+}
+
+.card-bottom {
+  text-align: left;
+}
+
+.gauge {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.08);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--brass-dim), var(--brass-bright));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(227, 193, 121, 0.5);
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--parchment-dim);
+  margin: 0;
+}
+
+.reward-copy {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--parchment-dim);
+  max-width: 320px;
+  margin: 22px 0 0;
+}
+
+.owner-link {
+  background: none;
+  border: none;
+  color: var(--brass-dim);
+  font-size: 13px;
+  margin-top: 34px;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+
+.owner-link:hover {
+  color: var(--brass-bright);
+}
+
+/* =========================================================
+   PANELS  (login)
+   ========================================================= */
+.panel {
+  width: 100%;
+  background: var(--espresso-deep);
+  border: 1px solid rgba(244, 239, 230, 0.06);
+  border-radius: var(--radius-card);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.field span {
+  font-size: 12px;
+  color: var(--parchment-dim);
+  letter-spacing: 0.02em;
+}
+
+.field input {
+  width: 100%;
+  background: rgba(244, 239, 230, 0.04);
+  border: 1px solid rgba(244, 239, 230, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  color: var(--parchment);
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.field input:focus {
+  border-color: var(--brass);
+}
+
+.form-error {
+  color: #e08468;
+  font-size: 13px;
+  margin: -4px 0 14px;
+  text-align: left;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--brass);
+  color: var(--espresso-deep);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--brass-bright);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: none;
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  color: var(--parchment);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--brass);
+}
+
+.text-link {
+  background: none;
+  border: none;
+  color: var(--brass-dim);
+  font-size: 13px;
+  margin-top: 18px;
+  width: 100%;
+  text-align: center;
+}
+
+.text-link:hover {
+  color: var(--brass-bright);
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+#dashboardView {
+  max-width: 520px;
+  align-items: stretch;
+  text-align: left;
+}
+
+.dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.dash-header .eyebrow {
+  margin-bottom: 6px;
+}
+
+.dash-header .panel-title {
+  margin: 0;
+}
+
+.search-field {
+  margin-bottom: 18px;
+}
+
+.customer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--espresso-deep);
+  border: 1px solid rgba(244, 239, 230, 0.06);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.customer-row .who {
+  min-width: 0;
+}
+
+.customer-row .name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-row .meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--parchment-dim);
+  margin-top: 2px;
+}
+
+.customer-row .points-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--brass-bright);
+  white-space: nowrap;
+}
+
+.add-points-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.add-points-form input {
+  width: 56px;
+  background: rgba(244, 239, 230, 0.04);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 7px 8px;
+  color: var(--parchment);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.add-points-form button {
+  background: var(--brass);
+  color: var(--espresso-deep);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.add-points-form button:hover {
+  background: var(--brass-bright);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--parchment-dim);
+  font-size: 14px;
+  padding: 40px 16px;
+  border: 1px dashed rgba(244, 239, 230, 0.14);
+  border-radius: var(--radius-md);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--espresso-deep);
+  border: 1px solid var(--brass-dim);
+  color: var(--parchment);
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 420px) {
+  .customer-row {
+    flex-wrap: wrap;
+  }
+
+  .add-points-form {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

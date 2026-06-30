@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rewards Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ CUSTOMER / DEMO VIEW ============ -->
+  <main id="cardView" class="view">
+    <p class="eyebrow" id="cardEyebrow">Loyalty Card</p>
+
+    <div class="card" id="rewardCard">
+      <div class="card-top">
+        <span class="card-id" id="cardId">•••• 0000</span>
+        <span class="tier-stamp" id="tierStamp">Member</span>
+      </div>
+
+      <h1 class="card-name" id="cardName">—</h1>
+
+      <div class="card-bottom">
+        <div class="gauge">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+        <p class="progress-text" id="progressText"></p>
+      </div>
+    </div>
+
+    <p class="reward-copy" id="rewardCopy"></p>
+
+    <button class="owner-link" id="ownerLink" type="button">Business owner? Sign in</button>
+  </main>
+
+  <!-- ============ OWNER LOGIN VIEW ============ -->
+  <main id="loginView" class="view hidden">
+    <div class="panel">
+      <p class="eyebrow">Owner sign in</p>
+      <h2 class="panel-title">Welcome back</h2>
+
+      <form id="loginForm" novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" id="loginEmail" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="loginPassword" autocomplete="current-password" required />
+        </label>
+        <p class="form-error hidden" id="loginError"></p>
+        <button type="submit" class="btn-primary" id="loginSubmit">Sign in</button>
+      </form>
+
+      <button class="text-link" id="backToCard" type="button">Back to card</button>
+    </div>
+  </main>
+
+  <!-- ============ OWNER DASHBOARD VIEW ============ -->
+  <main id="dashboardView" class="view hidden">
+    <header class="dash-header">
+      <div>
+        <p class="eyebrow" id="dashEyebrow">Dashboard</p>
+        <h2 class="panel-title" id="dashTitle">Customers</h2>
+      </div>
+      <button class="btn-ghost" id="signOutBtn" type="button">Sign out</button>
+    </header>
+
+    <label class="field search-field">
+      <span>Search</span>
+      <input type="text" id="searchInput" placeholder="Search by name or card number" />
+    </label>
+
+    <div id="customerList" class="customer-list" aria-live="polite"></div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
